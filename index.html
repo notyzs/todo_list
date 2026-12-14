@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="layout-container">
+        <aside class="left-sidebar">
+            <div class="vertical-brand">Todo</div>
+
+            <div class="date-widget">
+                <div class="month-day">
+                    <span id="month-val">12</span>
+                    <span class="slash">/</span>
+                    <span id="day-val">01</span>
+                </div>
+                <div id="weekday-val" class="vertical-weekday">Tue</div>
+            </div>
+        </aside>
+
+        <main class="right-main">
+            <header class="top-header">
+                <h1 class="catchphrase">今日のやることをサッと整理！</h1>
+                <p class="reset-note">日付が変わるとToDoも背景色も自動でクリアされます。</p>
+
+                <div class="bg-color-picker-box">
+                    <span class="bg-color-label">今日の背景色：</span>
+                    <button type="button" class="swatch-btn" data-color="#ffffff" style="background:#ffffff;" title="白"></button>
+                    <button type="button" class="swatch-btn" data-color="#f5f0e8" style="background:#f5f0e8;" title="ウォームベージュ"></button>
+                    <button type="button" class="swatch-btn" data-color="#eef2f6" style="background:#eef2f6;" title="ペールブルーグレー"></button>
+                    <button type="button" class="swatch-btn" data-color="#f2f5ef" style="background:#f2f5ef;" title="セージグリーン"></button>
+                    <button type="button" class="swatch-btn" data-color="#faf0f0" style="background:#faf0f0;" title="ダスティピンク"></button>
+                    <input type="color" id="bg-color-input" class="bg-color-input" value="#ffffff" title="好きな色を自由に選ぶ">
+                </div>
+            </header>
+
+            <div class="tabs" role="tablist">
+                <button class="tab-btn active" data-tab="morning">
+                    午前まで
+                    <span class="count" id="count-morning">0</span>
+                </button>
+                <button class="tab-btn" data-tab="afternoon">
+                    午後まで
+                    <span class="count" id="count-afternoon">0</span>
+                </button>
+                <button class="tab-btn" data-tab="timed">
+                    時間制限あり
+                    <span class="count" id="count-timed">0</span>
+                </button>
+            </div>
+
+            <section class="todo-box-wrapper">
+                <div class="bg-photo-layer"></div>
+
+                <div id="todo-box" class="todo-box" title="ダブルクリックして文字を書き足す">
+                    <ul id="todo-list" class="text-bullet-list"></ul>
+
+                    <div id="inline-creator" class="inline-creator hidden">
+                        <span class="bullet-symbol">・</span>
+                        <input type="time" id="new-time-input" class="inline-time hidden">
+                        <input type="text" id="new-text-input" class="inline-text" placeholder="文字を入力してEnter...">
+                    </div>
+
+                    <p id="empty-guide" class="empty-guide">
+                        ダブルクリックして「<span id="active-tab-name">午前まで</span>」に書き込む
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #6b6b6b;
+  padding: 16px 24px 24px 16px;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease;
+}
+
+.layout-container {
+  display: flex;
+  gap: 24px;
+  min-height: calc(100vh - 40px);
+  max-width: 1280px;
+  margin: 0 auto;
+  background: transparent;
+}
+
+/* 左側：縦書き Todo と 月／日・曜日 */
+.left-sidebar {
+  flex: 0 0 175px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-left: 8px;
+  user-select: none;
+}
+
+.vertical-brand {
+  writing-mode: vertical-rl;
+  font-size: 8.2rem;
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: #6b6b6b;
+}
+
+.date-widget {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding-bottom: 4px;
+}
+
+/* 日付：左からゆっくりフェードイン */
+.month-day {
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 1.05;
+  color: #6b6b6b;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  animation: fadeInFromLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.month-day .slash {
+  font-size: 2.1rem;
+  margin: 0 1px;
+}
+
+/* 曜日：日付より少し遅れて左からゆっくりフェードイン */
+.vertical-weekday {
+  writing-mode: vertical-rl;
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #6b6b6b;
+  line-height: 1;
+  opacity: 0;
+  animation: fadeInFromLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
+}
+
+@keyframes fadeInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 右側エリア */
+.right-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+}
+
+.top-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.catchphrase {
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: #6b6b6b;
+  letter-spacing: 0.02em;
+}
+
+.reset-note {
+  font-size: 0.85rem;
+  color: #7c7c7c;
+}
+
+/* 背景色セレクター */
+.bg-color-picker-box {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid #bdbdbd;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 6px;
+}
+
+.bg-color-label {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.swatch-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #8a8a8a;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.swatch-btn:hover {
+  transform: scale(1.15);
+}
+
+.bg-color-input {
+  width: 26px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* タブ */
+.tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.tab-btn {
+  min-width: 128px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #9e9e9e;
+  border-bottom: none;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #6b6b6b;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.tab-btn:hover {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.tab-btn.active {
+  background: #efefef;
+  color: #3f3f3f;
+  font-weight: 600;
+}
+
+.count {
+  font-size: 0.78rem;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.08);
+  color: #555;
+}
+
+.tab-btn.active .count {
+  background: #6b6b6b;
+  color: #ffffff;
+}
+
+/* 期限間近（残り1時間以内）のタブ警告 */
+.tab-btn.warning {
+  background-color: #fef2f2;
+  border-color: #f87171;
+  color: #dc2626;
+}
+
+.tab-btn.warning.active {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.tab-btn.warning .count {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+/* 期限切れのタブ警告 */
+.tab-btn.overdue {
+  background-color: #fee2e2;
+  border-color: #ef4444;
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.tab-btn.overdue.active {
+  background-color: #fecaca;
+  color: #991b1b;
+}
+
+.tab-btn.overdue .count {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+/* ToDo枠と背景写真レイヤー */
+.todo-box-wrapper {
+  position: relative;
+  flex: 1;
+  min-height: 520px;
+  display: flex;
+}
+
+.bg-photo-layer {
+  position: absolute;
+  inset: 0;
+  /* ↓ ご自身の写真ファイル（例: url('bg.jpg')）に書き換えてください */
+  background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.todo-box {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border: 1px solid #9e9e9e;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 24px 28px;
+  cursor: text;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 文字ベースの箇条書きリスト */
+.text-bullet-list {
+  list-style: none;
+}
+
+.todo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 4px;
+  border-bottom: 1px solid rgba(158, 158, 158, 0.25);
+  font-size: 1rem;
+  color: #4a4a4a;
+  opacity: 0;
+  animation: riseFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes riseFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.todo-row-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.bullet-char {
+  color: #555;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+}
+
+.bullet-char:hover {
+  color: #111;
+}
+
+.time-tag {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #bdbdbd;
+  padding: 1px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.time-tag.overdue {
+  color: #b91c1c;
+  border-color: #fca5a5;
+  background: rgba(254, 226, 226, 0.85);
+}
+
+.todo-label-text {
+  flex: 1;
+  line-height: 1.5;
+  cursor: text;
+}
+
+.todo-row.done .todo-label-text {
+  text-decoration: line-through;
+  color: #9e9e9e;
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mini-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #7c7c7c;
+  font-size: 0.78rem;
+  font-family: inherit;
+  padding: 2px 7px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.mini-btn:hover {
+  border-color: #bdbdbd;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+}
+
+.mini-btn.del:hover {
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+/* ダブルクリック時に現れる入力行 */
+.inline-creator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px;
+  border-bottom: 1px dashed #9e9e9e;
+  animation: riseFadeIn 0.35s ease forwards;
+}
+
+.inline-creator.hidden {
+  display: none;
+}
+
+.bullet-symbol {
+  font-weight: bold;
+  color: #4a4a4a;
+}
+
+.inline-time {
+  padding: 3px 6px;
+  border: 1px solid #9e9e9e;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: #333;
+}
+
+.inline-time.hidden {
+  display: none;
+}
+
+.inline-text {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #222;
+  outline: none;
+}
+
+.edit-inline-input {
+  flex: 1;
+  border: none;
+  border-bottom: 1px solid #555;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  font-family: inherit;
+  color: #222;
+  outline: none;
+}
+
+.empty-guide {
+  margin: auto;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #8a8a8a;
+  user-select: none;
+  animation: riseFadeIn 0.6s ease forwards;
+}
+
+@media (max-width: 760px) {
+  .layout-container {
+    flex-direction: column;
+  }
+  .left-sidebar {
+    flex: none;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .vertical-brand {
+    writing-mode: horizontal-tb;
+    font-size: 3.4rem;
+  }
+  .bg-color-picker-box {
+    margin-left: 0;
+  }
+  .tab-btn {
+    min-width: auto;
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+}
+
+/* 背景色が暗いときに文字や枠線を読みやすく切り替えるスタイル */
+body.dark-bg {
+  color: #f3f4f6;
+}
+
+body.dark-bg .vertical-brand,
+body.dark-bg .month-day,
+body.dark-bg .vertical-weekday,
+body.dark-bg .catchphrase {
+  color: #f9fafb;
+}
+
+body.dark-bg .reset-note {
+  color: #d1d5db;
+}
+
+body.dark-bg .bg-color-picker-box {
+  background: rgba(31, 41, 55, 0.85);
+  border-color: #6b7280;
+}
+
+body.dark-bg .bg-color-label {
+  color: #e5e7eb;
+}
+
+body.dark-bg .tab-btn {
+  background: rgba(31, 41, 55, 0.82);
+  border-color: #6b7280;
+  color: #d1d5db;
+}
+
+body.dark-bg .tab-btn:hover {
+  background: rgba(55, 65, 81, 0.92);
+  color: #ffffff;
+}
+
+body.dark-bg .tab-btn.active {
+  background: rgba(55, 65, 81, 0.96);
+  color: #ffffff;
+}
+
+body.dark-bg .count {
+  background: rgba(255, 255, 255, 0.16);
+  color: #f3f4f6;
+}
+
+body.dark-bg .tab-btn.active .count {
+  background: #f9fafb;
+  color: #111827;
+}
+
+body.dark-bg .todo-box {
+  border-color: #6b7280;
+  background: rgba(17, 24, 39, 0.68);
+}
+
+body.dark-bg .todo-row {
+  border-bottom-color: rgba(229, 231, 235, 0.18);
+  color: #f3f4f6;
+}
+
+body.dark-bg .bullet-char,
+body.dark-bg .bullet-symbol {
+  color: #e5e7eb;
+}
+
+body.dark-bg .bullet-char:hover {
+  color: #ffffff;
+}
+
+body.dark-bg .time-tag {
+  color: #f3f4f6;
+  background: rgba(31, 41, 55, 0.85);
+  border-color: #6b7280;
+}
+
+body.dark-bg .todo-row.done .todo-label-text {
+  color: #9ca3af;
+}
+
+body.dark-bg .mini-btn {
+  color: #d1d5db;
+}
+
+body.dark-bg .mini-btn:hover {
+  border-color: #9ca3af;
+  background: rgba(55, 65, 81, 0.9);
+  color: #ffffff;
+}
+
+body.dark-bg .inline-creator {
+  border-bottom-color: #9ca3af;
+}
+
+body.dark-bg .inline-time {
+  border-color: #9ca3af;
+  background: rgba(31, 41, 55, 0.9);
+  color: #f9fafb;
+}
+
+body.dark-bg .inline-text,
+body.dark-bg .edit-inline-input {
+  color: #ffffff;
+}
+
+body.dark-bg .empty-guide {
+  color: #d1d5db;
+}
